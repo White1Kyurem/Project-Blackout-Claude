@@ -1,0 +1,87 @@
+"""Write DayZ Super-shader .rvmat files."""
+
+TEMPLATE = r'''ambient[]={1,1,1,1};
+diffuse[]={1,1,1,1};
+forcedDiffuse[]={0,0,0,0};
+emmisive[]={0,0,0,1};
+specular[]={%(spec)s,%(spec)s,%(spec)s,1};
+specularPower=%(power)d;
+PixelShaderID="Super";
+VertexShaderID="Super";
+class Stage1
+{
+	texture="%(path)s\%(base)s_nohq.paa";
+	uvSource="tex";
+	class uvTransform
+	{
+		aside[]={1,0,0};
+		up[]={0,1,0};
+		dir[]={0,0,0};
+		pos[]={0,0,0};
+	};
+};
+class Stage2
+{
+	texture="#(argb,8,8,3)color(0.5,0.5,0.5,1,DT)";
+	uvSource="tex";
+	class uvTransform
+	{
+		aside[]={1,0,0};
+		up[]={0,1,0};
+		dir[]={0,0,0};
+		pos[]={0,0,0};
+	};
+};
+class Stage3
+{
+	texture="#(argb,8,8,3)color(0,0,0,0,MC)";
+	uvSource="tex";
+	class uvTransform
+	{
+		aside[]={1,0,0};
+		up[]={0,1,0};
+		dir[]={0,0,0};
+		pos[]={0,0,0};
+	};
+};
+class Stage4
+{
+	texture="#(argb,8,8,3)color(1,1,1,1,AS)";
+	uvSource="tex";
+	class uvTransform
+	{
+		aside[]={1,0,0};
+		up[]={0,1,0};
+		dir[]={0,0,0};
+		pos[]={0,0,0};
+	};
+};
+class Stage5
+{
+	texture="%(path)s\%(base)s_smdi.paa";
+	uvSource="tex";
+	class uvTransform
+	{
+		aside[]={1,0,0};
+		up[]={0,1,0};
+		dir[]={0,0,0};
+		pos[]={0,0,0};
+	};
+};
+class Stage6
+{
+	texture="#(ai,64,64,1)fresnel(%(fresnel)s)";
+	uvSource="none";
+};
+class Stage7
+{
+	texture="DZ\data\data\env_land_co.paa";
+	useWorldEnvMap="true";
+	uvSource="none";
+};
+'''
+
+
+def write(path, base, texpath, spec='0.9', power=80, fresnel='1.5,0.7'):
+    with open(path, 'w', newline='\r\n') as f:
+        f.write(TEMPLATE % dict(path=texpath, base=base, spec=spec, power=power, fresnel=fresnel))
