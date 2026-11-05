@@ -24,10 +24,13 @@ for name, cfg in MODELS.items():
         shutil.copy2(os.path.join(src, 'data', name + suf + '.png'), os.path.join(dst, 'data'))
     rvmat.write(os.path.join(dst, 'data', name + '.rvmat'), name, 'BP_Lager\\%s\\data' % cfg['sub'],
                 spec=cfg['spec'], power=cfg['power'], fresnel=cfg['fresnel'])
-    for i in (1, 2):
+    for i in (1, 2, 3):
         p = os.path.join(OUT, 'preview_%s_%d.png' % (name, i))
         if os.path.exists(p):
             shutil.copy2(p, os.path.join(dst, 'preview_%d.png' % i))
+    csv = os.path.join(src, name + '_proxy_positionen.csv')
+    if os.path.exists(csv):
+        shutil.copy2(csv, dst)
     shutil.copy2(os.path.join(src, 'stats.json'), dst)
     z = os.path.join(ZIPS, name + '.zip')
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:

@@ -242,3 +242,40 @@ def render_view(path, target, cam_loc, look_at, lens=32):
     sc.render.filepath = path
     bpy.ops.render.render(write_still=True)
     bpy.data.objects.remove(co)
+
+
+def make_proxy_helpers(model, size, depth=0.03, pitch=0.085):
+    """Placeholder corrugated sheets (sheet plane = Y/Z) in their own collection; not exported."""
+    import bmesh
+    coll = bpy.data.collections.new('Proxy_Helper_Bleche')
+    bpy.context.scene.collection.children.link(coll)
+    mat = bpy.data.materials.new('ProxyHelper_Blech')
+    mat.use_nodes = True
+    b = mat.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.42, 0.40, 0.38, 1)
+    b.inputs['Metallic'].default_value = 0.8
+    b.inputs['Roughness'].default_value = 0.45
+    sx, sy, sz = size
+    ny = int(sy / pitch * 8)
+    objs = []
+    for name, c in model.proxies:
+        verts, faces = [], []
+        for i in range(ny + 1):
+            y = -sy / 2 + sy * i / ny
+            x = depth / 2 * math.sin(2 * math.pi * (y + sy / 2) / pitch)
+            verts.append((x, y, -sz / 2))
+            verts.append((x, y, sz / 2))
+        for i in range(ny):
+            a = 2 * i
+            faces.append((a, a + 2, a + 3, a + 1))
+        me = bpy.data.meshes.new(name)
+        me.from_pydata(verts, [], faces)
+        me.polygons.foreach_set('use_smooth', [True] * len(faces))
+        me.materials.append(mat)
+        o = bpy.data.objects.new(name, me)
+        o.location = c
+        sol = o.modifiers.new('Dicke', 'SOLIDIFY')
+        sol.thickness = 0.002
+        coll.objects.link(o)
+        objs.append(o)
+    return coll, objs

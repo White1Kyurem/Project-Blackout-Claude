@@ -5,13 +5,38 @@ Zwei Lager in Paletten-Größe, jeweils mit eigener Form und eigenem Textursatz:
 | Modell | Datei-Basis | Maße (B × T × H) | Punkte | Dreiecke |
 | ------ | ----------- | ---------------- | ------ | -------- |
 | Bretterlager (Holz-Kragarmregal mit Wellblechdach) | `bp_bretterlager` | ca. 1,80 × 1,21 × 1,54 m | 3.464 | 3.400 |
-| Blechlager (Stahl-Vertikalregal mit Fächern) | `bp_blechlager` | ca. 1,34 × 0,87 × 1,31 m | 1.596 | 2.200 |
+| Blechlager (Stahl-Vertikalregal für 1,1 × 1,1 m Bleche) | `bp_blechlager` | ca. 1,50 × 1,43 × 1,49 m | 1.604 | 2.212 |
 
 Beide liegen weit unter dem Limit von 30.000 Vertices. Gezählt sind die Punkte (so wie Blender und
 Object Builder sie zeigen). Die Spalte „render_verts“ in `stats.json` zählt zusätzlich jede UV-Naht
 und jede harte Kante als eigenen Vertex. Auch dieser Wert bleibt unter 30.000.
 
 Die Lager sind leer. Bretter und Bleche sind nicht modelliert.
+
+## Blechlager: Platz für 1,1 × 1,1 m Bleche (Proxys)
+
+Das Blechlager ist auf Wellbleche mit **1,10 × 1,10 m** ausgelegt. Die Bleche stehen senkrecht
+in den Fächern, parallel zu den Trennrahmen. In Blender liegt die Blechfläche in der Y/Z-Ebene.
+
+| Maß | Wert |
+| --- | ---- |
+| Fächer | 4, je **0,30 m** lichte Breite |
+| Lichte Tiefe (zwischen vorderem und hinterem Rohr) | **1,24 m** → 7 cm Luft je Seite |
+| Lichte Höhe (Holzauflage bis Unterkante Querrohr) | **1,195 m** → 9,5 cm Luft über dem Blech |
+| Auflage (Oberkante Holzleisten) | z = 0,145 m |
+| Proxy-Positionen | 20 (5 pro Fach, 5 cm Abstand), Blech-Mitte bei z = 0,70 m |
+
+Alle 20 Positionen stehen in `bp_blechlager/bp_blechlager_proxy_positionen.csv`, jeweils in Blender-
+und in Object-Builder-Koordinaten (dort ist Y oben). Die Bleche stehen 5 mm über der Auflage.
+
+Geprüft habe ich das, indem ich alle Flächen des Regals dicht abgetastet habe. Kein Blech berührt
+den Rahmen. Bei 3 cm Wellungstiefe bleiben seitlich mindestens 3,9 cm Luft, bei 5 cm Wellungstiefe
+2,9 cm. Nach vorne, hinten und oben ist jedes Fach offen.
+
+In der `.blend` liegen Platzhalter-Bleche in der Collection **„Proxy_Helper_Bleche“**. Sie zeigen
+Lage und Ausrichtung und sind nicht im FBX/OBJ. Wie du den Proxy drehen musst, hängt davon ab, wie
+dein Blech-P3D selbst ausgerichtet ist. Die Blechfläche muss am Ende senkrecht und parallel zu den
+Trennrahmen stehen. `preview_3.png` zeigt das Regal voll beladen.
 
 ## Inhalt pro Modell
 
@@ -25,14 +50,15 @@ bp_bretterlager/
     bp_bretterlager_nohq.png  Normal Map
     bp_bretterlager_smdi.png  Specular/Gloss (R = weiß, G = Specular, B = Glossiness)
     bp_bretterlager.rvmat     Material (Super-Shader)
-  preview_1.png, preview_2.png  Renderings
+  preview_1.png, preview_2.png  Renderings (Blechlager zusätzlich preview_3.png: beladen)
+  bp_blechlager_proxy_positionen.csv  nur Blechlager: Proxy-Positionen
   stats.json              Vertex-/Dreieckszahlen
 ```
 
 Jede Datei enthält zwei Objekte:
 
 - `…_LOD0`: das sichtbare Modell, ein Material, eine UV-Map. Alles liegt auf **einem** 2048×2048-Atlas.
-  Beim Bretterlager sind das rund 490 Pixel pro Meter, beim Blechlager rund 780.
+  Beim Bretterlager sind das rund 490 Pixel pro Meter, beim Blechlager rund 700.
 - `…_Geometry`: einfache, geschlossene Quader. Jeder ist konvex und kann als Komponente für das
   Geometry-LOD dienen, ebenso für View- und Fire-Geometry.
 

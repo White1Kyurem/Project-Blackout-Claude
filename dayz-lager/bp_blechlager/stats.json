@@ -1,8 +1,8 @@
 {
- "points": 1596,
- "faces": 1400,
- "tris": 2200,
- "render_verts": 4212,
- "ppm": 779.999999627471,
+ "points": 1604,
+ "faces": 1406,
+ "tris": 2212,
+ "render_verts": 4236,
+ "ppm": 694.5205477625132,
  "collision": 8
 }
