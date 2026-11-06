@@ -279,3 +279,25 @@ def pallet(h, w, ppm, rng, p):
     c = mix_col(c, col(50, 45, 40), sc * 0.35)
     r['col'], r['hgt'] = c, hgt
     return r
+
+
+def sleeper(h, w, ppm, rng, p):
+    """Old creosote-treated railway sleeper: dark brown-black, deep checks, tar spots."""
+    q = dict(p)
+    q['tone'] = 'dark'
+    q.setdefault('weather', 0.9)
+    q.setdefault('knots', 0.4)
+    q.setdefault('dirt', 0.4)
+    q['lichen'] = 0.0
+    r = timber(h, w, ppm, rng, q)
+    c = r['col'] * np.array([0.6, 0.53, 0.47], F)
+    tn = aniso(h, w, 0.015 * ppm, 0.35 * ppm, rng, 4) * 0.6 + 0.4 * fbm(h, w, 0.12 * ppm, rng, 5, aniso=3)
+    tar = np.clip(tn * 0.35 + 0.35, 0, 1) ** 1.5
+    c = mix_col(c, col(30, 25, 20), tar * 0.75)
+    gn = aniso(h, w, 0.03 * ppm, 0.5 * ppm, rng, 4)
+    grey = np.clip(gn * 0.3 + 0.25, 0, 1)
+    c = mix_col(c, col(96, 92, 86), grey * 0.3)
+    r['col'] = c
+    r['rough'] = np.clip(r['rough'] - 0.35 * tar, 0.3, 1)
+    r['hgt'] = r['hgt'] * 1.4
+    return r

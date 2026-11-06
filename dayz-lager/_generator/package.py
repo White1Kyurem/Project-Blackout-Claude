@@ -9,6 +9,7 @@ ZIPS = sys.argv[2]          # zip output dir
 MODELS = {
     'bp_bretterlager': dict(sub='bretterlager', spec='0.6', power=60, fresnel='1.3,0.7'),
     'bp_blechlager': dict(sub='blechlager', spec='1', power=90, fresnel='2.2,0.8'),
+    'bp_baumstammlager': dict(sub='baumstammlager', spec='0.8', power=70, fresnel='1.5,0.7'),
 }
 os.makedirs(DST, exist_ok=True)
 os.makedirs(ZIPS, exist_ok=True)

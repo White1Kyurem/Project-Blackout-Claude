@@ -1,17 +1,18 @@
 # Project Blackout – Lager-Modelle für DayZ
 
-Zwei Lager in Paletten-Größe, jeweils mit eigener Form und eigenem Textursatz:
+Drei Lager in Paletten-Größe, jeweils mit eigener Form und eigenem Textursatz:
 
 | Modell | Datei-Basis | Maße (B × T × H) | Punkte | Dreiecke |
 | ------ | ----------- | ---------------- | ------ | -------- |
 | Bretterlager (Holz-Kragarmregal mit Wellblechdach) | `bp_bretterlager` | ca. 1,80 × 1,21 × 1,54 m | 3.464 | 3.400 |
 | Blechlager (Stahl-Vertikalregal für 1,1 × 1,1 m Bleche) | `bp_blechlager` | ca. 1,50 × 1,43 × 1,49 m | 1.604 | 2.212 |
+| Baumstammlager (Rungenlager auf Bahnschwellen) | `bp_baumstammlager` | ca. 1,51 × 1,50 × 1,33 m (Stämme ragen auf 2,0 m) | 1.028 | 1.776 |
 
-Beide liegen weit unter dem Limit von 30.000 Vertices. Gezählt sind die Punkte (so wie Blender und
+Alle liegen weit unter dem Limit von 30.000 Vertices. Gezählt sind die Punkte (so wie Blender und
 Object Builder sie zeigen). Die Spalte „render_verts“ in `stats.json` zählt zusätzlich jede UV-Naht
 und jede harte Kante als eigenen Vertex. Auch dieser Wert bleibt unter 30.000.
 
-Die Lager sind leer. Bretter und Bleche sind nicht modelliert.
+Die Lager sind leer. Bretter, Bleche und Stämme sind nicht modelliert.
 
 ## Blechlager: Platz für 1,1 × 1,1 m Bleche (Proxys)
 
@@ -50,8 +51,8 @@ bp_bretterlager/
     bp_bretterlager_nohq.png  Normal Map
     bp_bretterlager_smdi.png  Specular/Gloss (R = weiß, G = Specular, B = Glossiness)
     bp_bretterlager.rvmat     Material (Super-Shader)
-  preview_1.png, preview_2.png  Renderings (Blechlager zusätzlich preview_3.png: beladen)
-  bp_blechlager_proxy_positionen.csv  nur Blechlager: Proxy-Positionen
+  preview_1.png, preview_2.png  Renderings (Blech- und Baumstammlager zusätzlich preview_3.png: beladen)
+  …_proxy_positionen.csv  Blech- und Baumstammlager: Proxy-Positionen
   stats.json              Vertex-/Dreieckszahlen
 ```
 
@@ -68,11 +69,34 @@ Ursprung: Mitte der Grundfläche auf Bodenhöhe. Die offene Vorderseite zeigt in
 
 1. Mit **ImageToPAA** oder **TexView 2** aus den DayZ Tools jede PNG in `.paa` umwandeln.
    Der Dateiname bestimmt das Format, also die Endungen `_co`, `_nohq` und `_smdi` nicht ändern.
-2. In der `.rvmat` stehen die Pfade als `BP_Lager\bretterlager\data\…` bzw. `BP_Lager\blechlager\data\…`.
+2. In der `.rvmat` stehen die Pfade als `BP_Lager\<lagername>\data\…`, also z. B. `BP_Lager\baumstammlager\data\…`.
    Passe sie an deine Ordnerstruktur auf `P:\` an.
 
 Die Normal Map ist im **OpenGL-Format (Y+)**, also so, wie Blender sie erwartet. Sehen Dellen und
 Kanten im Spiel „verkehrt herum“ beleuchtet aus, den Grünkanal der `_nohq.png` invertieren und neu konvertieren.
+
+## Baumstammlager: Platz für Stämme (Proxys)
+
+Für den DayZ-Holzstamm (Wooden Log) habe ich online keine Maße in Metern gefunden. Bekannt sind
+nur die Inventargröße 3×11 und 20 kg. Das Lager ist deshalb auf eine **Annahme mit Reserve**
+ausgelegt: Stämme bis **2,0 m Länge und Ø 0,30 m**. Die Stämme liegen quer über beiden Trägern,
+ihre Achse zeigt entlang X (in Blender).
+
+| Maß | Wert |
+| --- | ---- |
+| Lichte Breite zwischen den Rungen | **1,04 m** |
+| Auflage (Oberkante Eichenleisten) | z = 0,29 m |
+| Proxy-Positionen | 8, in drei Lagen 3-2-3 (Abstand der Mittelpunkte 0,33 m) |
+| Rungen-Oberkante | z = 1,30 m, also 13 cm über der obersten Lage |
+
+Die Positionen stehen in `bp_baumstammlager/bp_baumstammlager_proxy_positionen.csv`. Auch hier habe
+ich alle Flächen dicht abgetastet. Kein Stamm berührt den Rahmen. Zu den Rungen bleiben seitlich
+4 cm Luft, zwischen den Stämmen 3 cm. Unten liegen sie 5 mm über der Auflage. Ist der echte Stamm
+dicker, länger oder kürzer, gib mir die Maße. Alles ist im Skript als Parameter angelegt und
+schnell angepasst.
+
+In der `.blend` liegen Platzhalter-Stämme in der Collection **„Proxy_Helper_Staemme“**. Sie sind nicht
+im FBX/OBJ. `preview_3.png` zeigt das Lager voll beladen.
 
 ## In Object Builder übernehmen (Kurzfassung)
 
@@ -90,5 +114,8 @@ Kanten im Spiel „verkehrt herum“ beleuchtet aus, den Grünkanal der `_nohq.p
   abgeplatzt, mit Grundierung, Rost, Kratzern und Rostläufern. Der Unterbau ist anthrazit,
   die Auflagen sind aus Palettenholz. Gelb-schwarze Warnmarkierung, verzinkte Ringösen
   und ein Blechschild „METAL SHEETS“.
+- **Baumstammlager:** alte, teergetränkte Bahnschwellen mit Längsrissen. Darauf Stahlträger und
+  Rungen in verwittertem Rostrot, mit Kantenabplatzungen und Rost. Dazu Eichen-Auflageleisten,
+  eine rostige Kette und ein Holzschild „LOGS“.
 
 Alle Texturen sind prozedural erzeugt. Fremde Fotos oder lizenzpflichtiges Material stecken nicht drin.

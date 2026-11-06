@@ -22,7 +22,10 @@ def main(modname, outroot, render=True, samples=48, views=None):
     bio.export([obj, col], outdir, m.name)
     helpers = None
     if getattr(m, 'proxies', None):
-        hcoll, helpers = bio.make_proxy_helpers(m, m.proxy_size)
+        if getattr(m, 'proxy_kind', 'sheet') == 'log':
+            hcoll, helpers = bio.make_log_helpers(m, *m.proxy_size)
+        else:
+            hcoll, helpers = bio.make_proxy_helpers(m, m.proxy_size)
         with open(os.path.join(outdir, m.name + '_proxy_positionen.csv'), 'w') as f:
             f.write('name;blender_x;blender_y;blender_z;objectbuilder_x;objectbuilder_y;objectbuilder_z\n')
             for n, c in m.proxies:

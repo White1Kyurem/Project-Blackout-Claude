@@ -279,3 +279,44 @@ def make_proxy_helpers(model, size, depth=0.03, pitch=0.085):
         coll.objects.link(o)
         objs.append(o)
     return coll, objs
+
+
+def make_log_helpers(model, L, D):
+    """Placeholder logs (axis along X) in their own collection; not exported."""
+    coll = bpy.data.collections.new('Proxy_Helper_Staemme')
+    bpy.context.scene.collection.children.link(coll)
+    mat = bpy.data.materials.new('ProxyHelper_Stamm')
+    mat.use_nodes = True
+    nt = mat.node_tree
+    b = nt.nodes['Principled BSDF']
+    nz = nt.nodes.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 18
+    nz.inputs['Detail'].default_value = 8
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].color = (0.05, 0.035, 0.025, 1)
+    ramp.color_ramp.elements[1].color = (0.22, 0.17, 0.12, 1)
+    nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
+    bump = nt.nodes.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.8
+    nt.links.new(nz.outputs['Fac'], bump.inputs['Height'])
+    nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
+    b.inputs['Roughness'].default_value = 0.9
+    end = bpy.data.materials.new('ProxyHelper_Stamm_Hirnholz')
+    end.use_nodes = True
+    end.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.55, 0.42, 0.27, 1)
+    objs = []
+    for name, c in model.proxies:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=D / 2, depth=L, location=c, rotation=(0, math.pi / 2, 0))
+        o = bpy.context.active_object
+        o.name = name
+        o.data.materials.append(mat)
+        o.data.materials.append(end)
+        for p in o.data.polygons:
+            p.use_smooth = len(p.vertices) == 4
+            p.material_index = 0 if len(p.vertices) == 4 else 1
+        for cl in list(o.users_collection):
+            cl.objects.unlink(o)
+        coll.objects.link(o)
+        objs.append(o)
+    return coll, objs

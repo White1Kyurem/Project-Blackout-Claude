@@ -5,7 +5,7 @@ from noise import F
 import mat_wood, mat_metal, mat_mineral, mat_misc
 
 GEN = {
-    'wood': mat_wood.wood, 'endgrain': mat_wood.endgrain, 'timber': mat_wood.timber, 'pallet': mat_wood.pallet,
+    'wood': mat_wood.wood, 'endgrain': mat_wood.endgrain, 'timber': mat_wood.timber, 'pallet': mat_wood.pallet, 'sleeper': mat_wood.sleeper,
     'galv': mat_metal.galvanized, 'painted': mat_metal.painted, 'coated': mat_metal.coated_sheet,
     'rusty': mat_metal.rusty, 'stackedge': mat_metal.sheet_stack_edge, 'hazard': mat_metal.hazard,
     'concrete': mat_mineral.concrete, 'block': mat_mineral.blockwall, 'fibre': mat_mineral.fibrecement,
