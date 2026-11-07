@@ -1,0 +1,14 @@
+# Blender 5.2.3 LTS MTL File: 'Mannequin.blend'
+# www.blender.org
+
+newmtl Mannequin
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Mannequin_BaseColor.png
+map_Ns Mannequin_Roughness.png
+map_refl Mannequin_Metallic.png
+map_Bump -bm 1.000000 Mannequin_Normal.png
