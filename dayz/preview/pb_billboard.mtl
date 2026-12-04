@@ -1,0 +1,22 @@
+newmtl mat0
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+map_Kd ../source/textures/dd_poster_co.png
+
+newmtl mat1
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+map_Kd ../source/textures/pb_billboard_metal_co.png
+
+newmtl mat2
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+map_Kd ../source/textures/pb_billboard_concrete_co.png
+
+newmtl mat3
+Kd 0.92 0.90 0.82
+Ka 0 0 0
+Ks 0.05 0.05 0.05

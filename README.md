@@ -25,6 +25,11 @@ assets/fonts/         Oswald, Inter, JetBrains Mono (SIL Open Font License)
 assets/img/           images and logo
 ```
 
+## DayZ assets
+
+`dayz/` holds the event billboard mod (`PB_EventBillboard`): model, textures, config and a
+German setup guide in `dayz/README.md`. It is not part of the website.
+
 ## Setup
 
 Edit **`assets/js/config.js`**. The values show up on every page automatically:

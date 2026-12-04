@@ -1,0 +1,11 @@
+{
+    "Objects": [
+        {
+            "name": "PB_Billboard_DavidsDeathmatch",
+            "pos": [0.0, 0.0, 0.0],
+            "ypr": [0.0, 0.0, 0.0],
+            "scale": 1.0,
+            "enableCEPersistency": 0
+        }
+    ]
+}
