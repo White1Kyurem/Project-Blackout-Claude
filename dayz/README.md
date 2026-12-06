@@ -43,8 +43,32 @@ dayz/
 ├── server/pb_event_billboard.json  Beispiel zum Platzieren über cfggameplay.json
 ├── source/                         Originalbild und alle Texturen als PNG
 ├── preview/                        Vorschaubilder und das Modell als OBJ (für Blender)
-└── tools/build_billboard.py        Generator für Modell und Texturen
+├── build/@PB_EventBillboard/       fertig gepackte Mod (PBO, noch unsigniert)
+└── tools/                          build_billboard.py (Modell, Texturen), pack_pbo.py (PBO)
 ```
+
+## Fertige PBO (ohne DayZ Tools)
+
+Unter `build/@PB_EventBillboard/` liegt die Mod schon fertig gepackt:
+
+```
+@PB_EventBillboard\
+├── addons\PB_EventBillboard.pbo   (Prefix PB_EventBillboard)
+├── keys\                          ← hier kommt euer .bikey rein
+└── mod.cpp
+```
+
+Die PBO enthält die Dateien unverändert: `config.cpp` als Text, das Modell nicht binarisiert. DayZ lädt
+beides, der Addon Builder (Schritt 1) macht daraus nur kleinere, schneller ladende Dateien.
+Neu packen nach Änderungen: `python3 dayz/tools/pack_pbo.py`.
+
+**Signieren:** In den DayZ Tools mit *DS Utils* die PBO mit eurem `.biprivatekey` signieren (oder
+`DSSignFile.exe euer.biprivatekey PB_EventBillboard.pbo`). Die `.bisign` landet neben der PBO in `addons\`,
+den `.bikey` legt ihr in `keys\` und in den `keys`-Ordner des Servers. Danach weiter bei Schritt 2.
+
+Die Warnungen „Unresolved required addon DZ_Data“ und „Unresolved texture reference
+DZ\data\data\env_land_co.paa“ sind normal: Beides sind Dateien aus dem Hauptspiel, die ein Prüf-Tool ohne
+die DayZ-Spieldaten nicht findet. Im Spiel sind sie vorhanden.
 
 ## 1. Mod packen (DayZ Tools)
 
